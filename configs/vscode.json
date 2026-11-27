@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "qrsteward": {
+      "type": "http",
+      "url": "https://mcp.qrsteward.com/mcp"
+    }
+  }
+}
