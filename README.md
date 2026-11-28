@@ -75,6 +75,22 @@ Add [`configs/cursor.json`](configs/cursor.json) to `~/.cursor/mcp.json` (or `.c
 }
 ```
 
+### Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=qrsteward&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.qrsteward.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+Or add it under `mcpServers` in `.kiro/settings/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "qrsteward": {
+      "url": "https://mcp.qrsteward.com/mcp"
+    }
+  }
+}
+```
+
 ### VS Code
 
 Add [`configs/vscode.json`](configs/vscode.json) to `.vscode/mcp.json`:
@@ -105,8 +121,10 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 - If you cancel, codes keep redirecting for 12 months, then show a neutral "no longer active" page. A code's address is never reassigned or sold.
 - Not included: custom redirect domains, vCard and Wi-Fi code types, team seats and a REST API.
 
-## Support
+## Support and privacy
 
-hello@qrsteward.com · https://qrsteward.com/support
+- Support: hello@qrsteward.com · https://qrsteward.com/support
+- Privacy policy: https://qrsteward.com/privacy
+- Terms: https://qrsteward.com/terms
 
 QRSteward is operated by Lalian Limited.
