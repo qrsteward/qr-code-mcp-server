@@ -1,0 +1,14 @@
+{
+  "name": "qrsteward",
+  "displayName": "QRSteward",
+  "description": "Create and manage printed dynamic QR codes from Cursor: bulk creation, editable destinations, replaceable PDFs and scan reports by campaign.",
+  "version": "1.0.0",
+  "author": {
+    "name": "QRSteward",
+    "email": "hello@qrsteward.com"
+  },
+  "homepage": "https://qrsteward.com",
+  "repository": "https://github.com/qrsteward/qr-code-mcp-server",
+  "license": "MIT",
+  "keywords": ["qr-code", "dynamic-qr-code", "mcp"]
+}
