@@ -92,6 +92,10 @@ Add [`configs/vscode.json`](configs/vscode.json) to `.vscode/mcp.json`:
 
 Any client that supports remote Streamable HTTP servers with OAuth works. [`examples/oauth-discovery.sh`](examples/oauth-discovery.sh) prints the protected-resource and authorization-server metadata the client reads to sign in.
 
+## Agent skill
+
+[`skills/qrsteward/SKILL.md`](skills/qrsteward/SKILL.md) teaches an agent how to connect to and use the server, in the Agent Skills format. The same skill is published at `https://qrsteward.com/.well-known/skills/index.json` for agents that read skills from a website (Hermes: `well-known:https://qrsteward.com/.well-known/skills/qrsteward`).
+
 ## Limits
 
 - 200 editable codes at a time (active and paused codes count, archived ones do not), and up to 1,000 new codes per calendar month (UTC). A request that would pass either limit creates nothing.
