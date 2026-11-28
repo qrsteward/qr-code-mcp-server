@@ -1,5 +1,7 @@
 # QR code MCP server: manage printed QR codes from Claude, ChatGPT and Cursor
 
+[![QRSteward MCP connector](https://glama.ai/mcp/connectors/com.qrsteward/qrsteward/badges/score.svg)](https://glama.ai/mcp/connectors/com.qrsteward/qrsteward)
+
 <img src="logo.png" alt="QRSteward" width="96" align="right">
 
 **QRSteward is a hosted MCP server for dynamic QR codes.** Connect it to Claude, ChatGPT, Cursor or any MCP client, then ask your assistant to create codes one at a time or up to 200 at once, change where a printed code points, swap the PDF behind a menu code, group codes by campaign and read scan reports.
