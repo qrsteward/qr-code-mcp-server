@@ -118,7 +118,7 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 
 - Free codes keep their `q.qrsteward.com` address after upgrade. The account can change free destinations 3 times per day. During their first 24 hours, free codes allow up to 30 scans a minute per region.
 - Paid codes use `go.qrsteward.com`. The paid account holds 200 editable codes at a time (active and paused codes count, archived ones do not), and up to 1,000 new codes per calendar month (UTC). A request that would pass either limit creates nothing.
-- Paid accounts can host PDFs up to 20 MB each. [Daily link checks](https://qrsteward.com/qr-code-management) cover active paid web codes only. With alerts enabled, the owner gets an email after two consecutive failures.
+- Paid accounts can host PDFs up to 20 MB each. [Daily link checks](https://qrsteward.com/) cover active paid web codes only. With alerts enabled, the owner gets an email after two consecutive failures.
 - After paid access ends, active codes keep redirecting for 12 months, then show a neutral "no longer active" page. A code's address is never reassigned or sold.
 - Custom redirect domains, vCard and Wi-Fi code types and team seats are unavailable. The [REST API](https://qrsteward.com/docs#api) is also available for your own software.
 
