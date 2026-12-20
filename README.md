@@ -106,6 +106,14 @@ Add [`configs/vscode.json`](configs/vscode.json) to `.vscode/mcp.json`:
 }
 ```
 
+### Cline
+
+```sh
+cline mcp add qrsteward https://mcp.qrsteward.com/mcp --transport streamableHttp --yes
+```
+
+Cline opens the browser to sign in. Step-by-step notes for Cline and other agents are in [llms-install.md](llms-install.md).
+
 ### Other MCP clients
 
 Any client that supports remote Streamable HTTP servers with OAuth works. [`examples/oauth-discovery.sh`](examples/oauth-discovery.sh) prints the protected-resource and authorization-server metadata the client reads to sign in.
