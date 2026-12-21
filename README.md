@@ -1,5 +1,7 @@
 # QR code MCP server: manage printed QR codes from Claude, ChatGPT and Cursor
 
+**[QRSteward](https://qrsteward.com)** · Website: https://qrsteward.com · Make QR codes you can still change after printing, and track their scans.
+
 [![QRSteward MCP connector](https://glama.ai/mcp/connectors/com.qrsteward/qrsteward/badges/score.svg)](https://glama.ai/mcp/connectors/com.qrsteward/qrsteward)
 
 <img src="logo.png" alt="QRSteward" width="96" align="right">
