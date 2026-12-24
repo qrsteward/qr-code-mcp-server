@@ -29,7 +29,7 @@ For a first print test, ask “Create one QR code called Store 01 for https://ex
 | `create_code` | One editable code that opens a web address, or a hosted PDF copied from a public address | "Make a QR code for https://example.com/menu called Spring menu." |
 | `bulk_create_codes` | Up to 200 web codes in one paid request, each with its own address, name and campaign | "Create a code for each of these 40 product pages, campaign Shelf labels." |
 | `list_codes` | Codes with destinations, campaigns and states | "Which codes are in the Trade show campaign?" |
-| `update_destination` | Point a printed code at a new address | "Send the Spring menu code to https://example.com/summer-menu instead." |
+| `update_destination` | Point a printed code at a new address | "Point the Spring menu code at https://example.com/summer-menu instead." |
 | `replace_pdf` | Serve a new PDF behind the same printed code | "Swap the PDF behind every code in the Downtown campaign for https://example.com/winter-menu.pdf." |
 | `set_campaign` | Put codes in a campaign, or clear it | "Put the five window poster codes in a campaign called Window posters." |
 | `get_scan_report` | Scans by day, country and device type for a code, a campaign or the account, up to 90 days | "How many scans did the Trade show campaign get last week, by country?" |
