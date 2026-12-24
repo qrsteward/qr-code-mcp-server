@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qrsteward",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make dynamic QR codes for print, change where they point after printing, and read scan reports by code or campaign.",
   "author": {
     "name": "QRSteward",

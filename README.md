@@ -118,7 +118,7 @@ Cline opens the browser to sign in. Step-by-step notes for Cline and other agent
 
 ### Plugin package
 
-This repository is also a plugin. [`plugin.json`](plugin.json), [`mcp.json`](mcp.json) and [`skills/`](skills/qrsteward/SKILL.md) follow the [Agent Plugins](https://agent-plugins.org) format, and [`gemini-extension.json`](gemini-extension.json) serves Gemini CLI. The package holds configuration and one skill. It has no executable code and does not update itself.
+This repository is also a plugin. [`plugin.json`](plugin.json), [`mcp.json`](mcp.json) and [`skills/`](skills/qrsteward/SKILL.md) follow the [Agent Plugins](https://agent-plugins.org) format, and [`gemini-extension.json`](gemini-extension.json) serves Gemini CLI. The package holds configuration and one skill. It runs no code on your machine and does not update itself. The script in [`examples/`](examples/oauth-discovery.sh) is a demonstration that no client loads.
 
 ```sh
 gemini extensions install https://github.com/qrsteward/qr-code-mcp-server

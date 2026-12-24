@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.qrsteward/qrsteward",
+  "title": "QRSteward",
+  "description": "Manage many printed QR codes: bulk creation, editable destinations and scan reports by campaign.",
+  "version": "0.1.1",
+  "websiteUrl": "https://qrsteward.com",
+  "repository": {
+    "url": "https://github.com/qrsteward/qr-code-mcp-server",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://qrsteward.com/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.qrsteward.com/mcp"
+    }
+  ]
+}

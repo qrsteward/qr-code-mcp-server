@@ -1,0 +1,477 @@
+{
+  "identifier": "qrsteward-qr-code-mcp-server",
+  "name": "QRSteward",
+  "version": "1.0.1",
+  "description": "Make dynamic QR codes for print, change where they point after printing, and read scan reports by code or campaign.",
+  "author": "QRSteward",
+  "authorUrl": "https://qrsteward.com",
+  "homepage": "https://qrsteward.com",
+  "icon": "https://qrsteward.com/android-chrome-512x512.png",
+  "category": "business",
+  "tags": [
+    "qr-code",
+    "dynamic-qr-code",
+    "bulk-qr-code",
+    "print",
+    "scan-analytics",
+    "marketing"
+  ],
+  "deploymentOptions": [
+    {
+      "connection": {
+        "type": "http",
+        "url": "https://mcp.qrsteward.com/mcp",
+        "auth": {
+          "type": "oauth2"
+        }
+      },
+      "description": "Hosted server. Sign in to QRSteward in the browser.",
+      "installationMethod": "none",
+      "isRecommended": true
+    }
+  ],
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "get_account_status",
+      "description": "Check whether the signed-in account is ready to use. Returns the workspace name and, when the account still needs setting up, the account page to open.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Get account status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_code",
+      "description": "Create one editable QR code. Give either a web address to open or the address of a PDF to host; an account on the free allowance can only use a web address. The destination is checked against a malware and phishing blocklist and refused if it is listed. Returns the code's permanent scan address, which is what the printed image encodes: on q.qrsteward.com for an account on the free allowance, otherwise on go.qrsteward.com. An account holds up to 200 active or paused codes and can create up to 1000 new codes in a calendar month (UTC); an account on the free allowance holds 3 and creates 5. Archiving a code does not give a creation back. \"remaining\" is how many more can be created right now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "The http or https address the code should open."
+          },
+          "pdfUrl": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "A direct, public https address of a PDF file, up to 20 MB. The file is copied and hosted, so the original can be removed afterwards."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "A label to recognise the code by, such as where it is printed."
+          },
+          "campaign": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A campaign label used to group codes and their scan reports."
+          },
+          "foreground": {
+            "description": "Code colour as a hex value such as #1a1a1a. It must be clearly darker than the background.",
+            "type": "string"
+          },
+          "background": {
+            "description": "Background colour as a hex value such as #ffffff.",
+            "type": "string"
+          },
+          "centreImage": {
+            "description": "Put the account's centre image in the middle of the code. The image is uploaded in the dashboard.",
+            "type": "boolean"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create a QR code",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "bulk_create_codes",
+      "description": "Create up to 200 editable QR codes in one call, each with its own web address and optional name and campaign. Every destination is checked against a malware and phishing blocklist. Rows that fail are returned in \"rejected\" with the reason, and the rest are created. If the rows would take the account past a limit, nothing is created. An account on the free allowance creates codes one at a time with create_code instead. An account holds up to 200 active or paused codes and can create up to 1000 new codes in a calendar month (UTC); an account on the free allowance holds 3 and creates 5. Archiving a code does not give a creation back. \"remaining\" is how many more can be created right now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "codes": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "destination": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048,
+                  "description": "The http or https address the code should open."
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "description": "A label to recognise the code by, such as where it is printed."
+                },
+                "campaign": {
+                  "type": "string",
+                  "maxLength": 60,
+                  "description": "A campaign label used to group codes and their scan reports."
+                }
+              },
+              "required": [
+                "destination"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "campaign": {
+            "description": "Campaign for every row that does not name its own.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "foreground": {
+            "description": "Code colour as a hex value such as #1a1a1a. It must be clearly darker than the background.",
+            "type": "string"
+          },
+          "background": {
+            "description": "Background colour as a hex value such as #ffffff.",
+            "type": "string"
+          },
+          "centreImage": {
+            "description": "Put the account's centre image in the middle of the code. The image is uploaded in the dashboard.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "codes"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create QR codes in bulk",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_codes",
+      "description": "List the account's QR codes with their destinations, campaigns and states, optionally for one campaign. Also returns every campaign with its code count, how many codes the account holds against its limit, how many it has created this calendar month against the monthly limit, and how many more it can create right now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "campaign": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A campaign label used to group codes and their scan reports."
+          },
+          "state": {
+            "description": "Only codes in this state. Archived codes are listed only when asked for.",
+            "type": "string",
+            "enum": [
+              "active",
+              "paused",
+              "archived"
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List QR codes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_destination",
+      "description": "Point an existing code at a new web address. The printed image does not change. The new destination is checked against a malware and phishing blocklist first. The change reaches scanners within about a minute. A code that served a hosted PDF stops serving it. Codes on q.qrsteward.com can change destination 3 times a day in each account, and cannot point at link shorteners or redirect services.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The code's identifier (for example abcd2345) or its scan address."
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "The http or https address the code should open."
+          }
+        },
+        "required": [
+          "code",
+          "destination"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Change a code's destination",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "replace_pdf",
+      "description": "Make an existing code serve a new hosted PDF, copied from a public address. The printed image does not change, and the previous PDF is deleted. Only real PDF files are accepted. Codes on q.qrsteward.com cannot serve a PDF.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The code's identifier (for example abcd2345) or its scan address."
+          },
+          "pdfUrl": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "A direct, public https address of a PDF file, up to 20 MB. The file is copied and hosted, so the original can be removed afterwards."
+          },
+          "fileName": {
+            "description": "File name shown to people who open the PDF.",
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "code",
+          "pdfUrl"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Replace a code's PDF",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "set_campaign",
+      "description": "Put one or more codes in a campaign, or clear their campaign by passing null. Scan reports can then be read for the whole campaign. An account on the free allowance cannot use campaigns.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "codes": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "The code's identifier (for example abcd2345) or its scan address."
+            }
+          },
+          "campaign": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60,
+                "description": "A campaign label used to group codes and their scan reports."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "codes",
+          "campaign"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Set a campaign label",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_scan_report",
+      "description": "Scan counts for one code, one campaign or the whole account: per day, by country and by device type, for up to 90 days (the last 30 by default). No IP addresses are stored, so there are no per-person records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The code's identifier (for example abcd2345) or its scan address."
+          },
+          "campaign": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A campaign label used to group codes and their scan reports."
+          },
+          "fromDay": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A UTC date as YYYY-MM-DD."
+          },
+          "toDay": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A UTC date as YYYY-MM-DD."
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get a scan report",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "download_codes",
+      "description": "Get links to the printable images of chosen codes, a campaign, or every code. PNG and SVG give one link per code; ZIP gives one link to an archive with a folder per campaign. Links stop working after 60 minutes. Anyone holding a link can download the image, so share links only with the user. An account on the free allowance can download PNG only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "codes": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "The code's identifier (for example abcd2345) or its scan address."
+            }
+          },
+          "campaign": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A campaign label used to group codes and their scan reports."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "svg",
+              "zip"
+            ]
+          },
+          "zipImageFormat": {
+            "description": "Image type inside a ZIP. PNG by default.",
+            "type": "string",
+            "enum": [
+              "png",
+              "svg"
+            ]
+          },
+          "size": {
+            "description": "PNG width and height in pixels, exactly as asked (the quiet zone is widened to fill), 1024 by default.",
+            "type": "integer",
+            "minimum": 128,
+            "maximum": 2048
+          }
+        },
+        "required": [
+          "format"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get download links for code images",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "pause_code",
+      "description": "Pause a code so that scanning it shows a neutral \"no longer active\" page, or resume a paused code. The destination is kept.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The code's identifier (for example abcd2345) or its scan address."
+          },
+          "resume": {
+            "description": "Pass true to make a paused code redirect again.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Pause or resume a code",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archive_code",
+      "description": "Retire a code for good. Scanning it shows a neutral \"no longer active\" page, its hosted PDF is deleted, and it stops counting towards the account's code limit. This cannot be undone, and the identifier is never given to another code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The code's identifier (for example abcd2345) or its scan address."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Archive a code",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
