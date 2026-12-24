@@ -116,6 +116,21 @@ cline mcp add qrsteward https://mcp.qrsteward.com/mcp --transport streamableHttp
 
 Cline opens the browser to sign in. Step-by-step notes for Cline and other agents are in [llms-install.md](llms-install.md).
 
+### Plugin package
+
+This repository is also a plugin. [`plugin.json`](plugin.json), [`mcp.json`](mcp.json) and [`skills/`](skills/qrsteward/SKILL.md) follow the [Agent Plugins](https://agent-plugins.org) format, and [`gemini-extension.json`](gemini-extension.json) serves Gemini CLI. The package holds configuration and one skill. It has no executable code and does not update itself.
+
+```sh
+gemini extensions install https://github.com/qrsteward/qr-code-mcp-server
+```
+
+What to know before you install it:
+
+- Every tool call goes to `https://mcp.qrsteward.com/mcp` and acts on the QRSteward account you sign in with. The server supplies the tool list when it runs.
+- Tools can create codes, change where printed codes lead, replace hosted PDFs, and pause or archive codes. Archiving cannot be undone.
+- Sign-in uses OAuth in your browser. Your client stores the token.
+- In Hermes the server is marked untrusted, so Hermes asks before its tools run.
+
 ### Other MCP clients
 
 Any client that supports remote Streamable HTTP servers with OAuth works. [`examples/oauth-discovery.sh`](examples/oauth-discovery.sh) prints the protected-resource and authorization-server metadata the client reads to sign in.

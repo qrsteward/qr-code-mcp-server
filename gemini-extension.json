@@ -1,0 +1,11 @@
+{
+  "name": "qrsteward",
+  "version": "1.0.0",
+  "description": "Make dynamic QR codes for print, change where they point after printing, and read scan reports by code or campaign.",
+  "mcpServers": {
+    "qrsteward": {
+      "type": "http",
+      "url": "https://mcp.qrsteward.com/mcp"
+    }
+  }
+}
