@@ -1,6 +1,6 @@
 # QR code MCP server: manage printed QR codes from Claude, ChatGPT and Cursor
 
-**[QRSteward](https://qrsteward.com)** · Website: https://qrsteward.com · Make QR codes you can still change after printing, and track their scans.
+**[QRSteward](https://qrsteward.com/?ref=github-readme)** · Website: [qrsteward.com](https://qrsteward.com/?ref=github-readme) · Make QR codes you can still change after printing, and track their scans.
 
 [![QRSteward MCP connector](https://glama.ai/mcp/connectors/com.qrsteward/qrsteward/badges/score.svg)](https://glama.ai/mcp/connectors/com.qrsteward/qrsteward)
 
@@ -11,12 +11,12 @@
 Nothing to install. Every code's scan address is permanent, so the printed image never changes.
 
 - **Server URL:** `https://mcp.qrsteward.com/mcp` (Streamable HTTP, OAuth 2.1 sign-in)
-- **Website:** https://qrsteward.com
-- **Docs:** https://qrsteward.com/docs
+- **Website:** [qrsteward.com](https://qrsteward.com/?ref=github-readme)
+- **Docs:** [qrsteward.com/docs](https://qrsteward.com/docs?ref=github-readme)
 - **Claude directory:** https://claude.ai/directory/qrsteward
 - **ChatGPT plugin** [Open QRSteward in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b07125b378c819188f647a23e50e973)
 - **Free** Eligible accounts can hold 3 editable web codes and create 5 per calendar month, one at a time. PNG downloads and scan reports are included. No card needed.
-- **Paid** [US $19 per month](https://qrsteward.com/pricing), charged at checkout and renewed monthly until cancelled. Cancel anytime in Billing. Access lasts through the paid period.
+- **Paid** [US $19 per month](https://qrsteward.com/pricing?ref=github-readme), charged at checkout and renewed monthly until cancelled. Cancel anytime in Billing. Access lasts through the paid period.
 
 For a first print test, ask “Create one QR code called Store 01 for https://example.com/ and give me its PNG.” Scan it, then ask “Change Store 01 to https://example.org/.” Allow about a minute and scan the original image again.
 
@@ -42,7 +42,7 @@ Every destination is checked against a malware and phishing blocklist when it is
 
 ## Connect
 
-1. Create an account at https://qrsteward.com.
+1. Create an account at [qrsteward.com](https://qrsteward.com/?ref=github-readme).
 2. Add the server to your client with one of the guides below.
 3. Sign in in the browser and approve access. Your assistant never sees a password or key.
 4. Ask: "Is QRSteward ready to use?"
@@ -53,7 +53,7 @@ Open https://claude.ai/directory/qrsteward and choose **Connect**, or go to Sett
 
 ### ChatGPT
 
-Open the [QRSteward plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b07125b378c819188f647a23e50e973), sign in to QRSteward, verify your email and approve the connection. The [connection guide](https://qrsteward.com/docs#connect) also covers custom MCP setup.
+Open the [QRSteward plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b07125b378c819188f647a23e50e973), sign in to QRSteward, verify your email and approve the connection. The [connection guide](https://qrsteward.com/docs?ref=github-readme#connect) also covers custom MCP setup.
 
 ### Claude Code
 
@@ -143,9 +143,9 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 
 - Free codes keep their `q.qrsteward.com` address after upgrade. The account can change free destinations 3 times per day. During their first 24 hours, free codes allow up to 30 scans a minute per region.
 - Paid codes use `go.qrsteward.com`. The paid account holds 200 editable codes at a time (active and paused codes count, archived ones do not), and up to 1,000 new codes per calendar month (UTC). A request that would pass either limit creates nothing.
-- Paid accounts can host PDFs up to 20 MB each. [Daily link checks](https://qrsteward.com/) cover active paid web codes only. With alerts enabled, the owner gets an email after two consecutive failures.
+- Paid accounts can host PDFs up to 20 MB each. [Daily link checks](https://qrsteward.com/?ref=github-readme) cover active paid web codes only. With alerts enabled, the owner gets an email after two consecutive failures.
 - After paid access ends, active codes keep redirecting for 12 months, then show a neutral "no longer active" page. A code's address is never reassigned or sold.
-- Custom redirect domains, vCard and Wi-Fi code types and team seats are unavailable. The [REST API](https://qrsteward.com/docs#api) is also available for your own software.
+- Custom redirect domains, vCard and Wi-Fi code types and team seats are unavailable. The [REST API](https://qrsteward.com/docs?ref=github-readme#api) is also available for your own software.
 
 ## Support and privacy
 
