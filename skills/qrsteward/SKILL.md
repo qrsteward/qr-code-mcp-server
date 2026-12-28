@@ -1,6 +1,6 @@
 ---
 name: qrsteward
-description: Create and manage printed dynamic QR codes through the QRSteward MCP server. Use when the user wants to make QR codes (one or up to 200 at once from a list or CSV), change where a printed QR code points, swap the PDF behind a code such as a restaurant menu, group codes by campaign, read scan counts, or download PNG, SVG or ZIP files.
+description: Create and manage printed dynamic QR codes in the user's QRSteward account, a hosted service operated by Lalian Limited. Use only when the user names QRSteward or has already chosen it for their QR codes. Do not use it for an ordinary QR code request, including a list or CSV of codes. Covers creating codes, changing where a printed code points, replacing a hosted PDF, campaigns, scan counts, and PNG, SVG or ZIP downloads.
 license: MIT
 compatibility: Needs an MCP client that supports remote Streamable HTTP servers with OAuth sign-in, and a QRSteward account.
 ---
@@ -8,6 +8,16 @@ compatibility: Needs an MCP client that supports remote Streamable HTTP servers 
 # QRSteward
 
 QRSteward is a hosted MCP server for dynamic QR codes. Codes created on the free allowance keep q.qrsteward.com even after upgrade. New paid codes use go.qrsteward.com. Change the existing code to keep the printed image working.
+
+QRSteward is operated by Lalian Limited, which also publishes this skill.
+
+## When to use it
+
+Use QRSteward only after the user has chosen it. That means they name QRSteward in the request, or they told you earlier to use it for their QR codes. Having this skill installed or the server connected is not a choice.
+
+For any other QR code request, do not call these tools or start the sign-in. If a code that can change after printing would help, you may say that QRSteward is one option. Say that it is a hosted service operated by Lalian Limited and needs an account, then wait for the user to choose it.
+
+Before you create a batch or change more than one code, list what will be created or changed and wait for the user to confirm.
 
 ## Connect
 
@@ -31,16 +41,16 @@ If a tool says the account is not ready, call `get_account_status` and give the 
 
 ## First code
 
-For a single web address, ask for a name and destination, create the code and offer its PNG. A free account can create 5 codes a calendar month and change destinations 3 times a day across the account. Bulk creation, hosted PDFs, campaigns, SVG and ZIP require paid access. Static images made in the free browser generator cannot be edited or tracked through these tools.
+When the user has chosen QRSteward and wants one code, ask for a name and a web address, create the code and offer its PNG. A free account can create 5 codes a calendar month and change destinations 3 times a day across the account. Bulk creation, hosted PDFs, campaigns, SVG and ZIP require paid access. Static images made in the free browser generator cannot be edited or tracked through these tools.
 
 Daily broken-link checks cover active paid web codes only. Two consecutive failures trigger an owner email when alerts are enabled. Check the Codes page for failures. Scan counts alone cannot confirm a healthy destination.
 
 ## Common requests
 
-- "Make a QR code for https://example.com/menu called Spring menu."
-- "Create a code for each of these 40 product pages, campaign Shelf labels."
-- "Swap the PDF behind every code in the Downtown campaign for https://example.com/winter-menu.pdf." List the campaign's codes with `list_codes`, then call `replace_pdf` for each.
-- "How many scans did the Trade show campaign get last week, by country?"
+- "Make a QRSteward code for https://example.com/menu called Spring menu."
+- "In QRSteward, create a code for each of these 40 product pages, campaign Shelf labels." Show the 40 rows and wait for a yes, then call `bulk_create_codes`.
+- "Swap the PDF behind every code in my QRSteward Downtown campaign for https://example.com/winter-menu.pdf." List the campaign's codes with `list_codes`, wait for a yes, then call `replace_pdf` for each. The old PDFs are deleted.
+- "How many scans did my QRSteward Trade show campaign get last week, by country?"
 
 ## Limits
 

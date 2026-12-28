@@ -129,7 +129,7 @@ What to know before you install it:
 - Every tool call goes to `https://mcp.qrsteward.com/mcp` and acts on the QRSteward account you sign in with. The server supplies the tool list when it runs.
 - Tools can create codes, change where printed codes lead, replace hosted PDFs, and pause or archive codes. Archiving cannot be undone.
 - Sign-in uses OAuth in your browser. Your client stores the token.
-- In Hermes the server is marked untrusted, so Hermes asks before its tools run.
+- In Hermes the server is marked untrusted, so Hermes asks before running a tool that can make changes.
 
 ### Other MCP clients
 
@@ -137,7 +137,7 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 
 ## Agent skill
 
-[`skills/qrsteward/SKILL.md`](skills/qrsteward/SKILL.md) teaches an agent how to connect to and use the server, in the Agent Skills format. The same skill is published at `https://qrsteward.com/.well-known/skills/index.json` for agents that read skills from a website (Hermes: `well-known:https://qrsteward.com/.well-known/skills/qrsteward`).
+[`skills/qrsteward/SKILL.md`](skills/qrsteward/SKILL.md) teaches an agent how to connect to and use the server, in the Agent Skills format. It applies only when you name QRSteward or have already chosen it for your QR codes, and it asks before a bulk change. The same skill is published at `https://qrsteward.com/.well-known/skills/index.json` for agents that read skills from a website (Hermes: `well-known:https://qrsteward.com/.well-known/skills/qrsteward`).
 
 ## Limits
 
