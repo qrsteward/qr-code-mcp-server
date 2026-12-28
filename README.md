@@ -137,7 +137,7 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 
 ## Agent skill
 
-[`skills/qrsteward/SKILL.md`](skills/qrsteward/SKILL.md) teaches an agent how to connect to and use the server, in the Agent Skills format. It applies only when you name QRSteward or have already chosen it for your QR codes, and it asks before a bulk change. The same skill is published at `https://qrsteward.com/.well-known/skills/index.json` for agents that read skills from a website (Hermes: `well-known:https://qrsteward.com/.well-known/skills/qrsteward`).
+[`skills/qrsteward/SKILL.md`](skills/qrsteward/SKILL.md) teaches an agent how to connect to and use the server, in the Agent Skills format. It asks before it creates a batch or changes more than one code. The same skill is published at `https://qrsteward.com/.well-known/skills/index.json` for agents that read skills from a website (Hermes: `well-known:https://qrsteward.com/.well-known/skills/qrsteward`).
 
 ## Limits
 
